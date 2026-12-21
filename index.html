@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pour toi ma Hayati ❤️</title>
+
+<style>
+
+/* CONFIGURATION GÉNÉRALE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #200016, #65002e, #bd315f);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 30px 18px;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 45px);
+    color: #ffd6e7;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.9;
+}
+
+/* PAGE D'ACCUEIL */
+
+#accueil {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    padding: 15px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4f87;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 20px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: #ff78a5;
+}
+
+/* SURPRISE */
+
+#surprise {
+    display: none;
+    animation: apparition 1.5s ease;
+}
+
+/* APPELLATIONS */
+
+.appellation {
+    font-size: 32px;
+    color: #ffd6e7;
+    margin: 25px 0;
+    transition: opacity .7s ease;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    height: 380px;
+    margin: 20px auto;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.carousel img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 2.5s ease-in-out;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.carousel img.active {
+    opacity: 1;
+}
+
+/* MESSAGE PROGRESSIF */
+
+.message {
+    background: rgba(255,255,255,.08);
+    padding: 28px;
+    border-radius: 20px;
+    margin-top: 30px;
+    line-height: 1.9;
+    font-size: 18px;
+}
+
+.phrase {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+    transition:
+        opacity 1.8s ease,
+        transform 1.8s ease,
+        filter 1.8s ease;
+    margin: 20px 0;
+}
+
+.phrase.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* DÉCLARATION FINALE */
+
+.final {
+    font-size: 25px;
+    color: #ffd6e7;
+    margin: 35px 0;
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+    transition: all 2s ease;
+}
+
+.final.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* CŒURS ANIMÉS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: monter 7s linear forwards;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#accueil,
+#surprise {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes monter {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* APPARITION */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media(max-width: 600px) {
+
+    .carousel {
+        height: 300px;
+    }
+
+    .appellation {
+        font-size: 27px;
+    }
+
+    .message {
+        font-size: 16px;
+        padding: 20px;
+    }
+
+    .final {
+        font-size: 21px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIQUE -->
+
+<audio id="musique" loop>
+    <source src="./musique.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <!-- PAGE D'ACCUEIL -->
+
+    <section id="accueil">
+
+        <h1>Une surprise pour toi ❤️</h1>
+
+        <p>
+            J'ai quelque chose de spécial à te montrer...
+            <br><br>
+            Prépare ton plus beau sourire. 🥰
+        </p>
+
+        <button onclick="ouvrirSurprise()">
+            Ouvre ton cadeau ❤️
+        </button>
+
+    </section>
+
+
+    <!-- PAGE SURPRISE -->
+
+    <section id="surprise">
+
+        <h1>À toi, mon amour ❤️</h1>
+
+        <!-- APPELLATIONS -->
+
+        <div class="appellation" id="appellation">
+            Hayati ❤️
+        </div>
+
+
+        <!-- CARROUSEL DES PHOTOS -->
+
+        <div class="carousel">
+
+            <img src="./Photo-1.jpeg" class="active" alt="Souvenir 1">
+
+            <img src="./Photo-2.jpeg" alt="Souvenir 2">
+
+            <img src="./Photo-3.jpeg" alt="Souvenir 3">
+
+            <img src="./Photo-4.jpeg" alt="Souvenir 4">
+
+            <img src="./Photo-5.jpeg" alt="Souvenir 5">
+
+            <img src="./Photo-6.jpeg" alt="Souvenir 6">
+
+        </div>
+
+
+        <!-- MESSAGE D'AMOUR -->
+
+        <div class="message">
+
+            <p class="phrase">
+                Hayati, Doudou, mon essentiel...
+            </p>
+
+            <p class="phrase">
+                Ma vie, ma fleur, mon diamant... ❤️
+            </p>
+
+            <p class="phrase">
+                J'ai tellement de façons de t'appeler,
+                mais aucune ne suffit vraiment à expliquer
+                la place que tu occupes dans mon cœur.
+            </p>
+
+            <p class="phrase">
+                Tu es cette personne qui rend mes journées
+                plus belles et mes sourires plus faciles.
+            </p>
+
+            <p class="phrase">
+                Même les moments ordinaires deviennent
+                des souvenirs précieux avec toi.
+            </p>
+
+            <p class="phrase">
+                Je ne te promets pas un monde parfait,
+                mais je veux continuer à construire
+                de beaux souvenirs avec toi.
+            </p>
+
+        </div>
+
+
+        <!-- DÉCLARATION FINALE -->
+
+        <div class="final" id="final">
+
+            ❤️ Tu es précieuse pour moi. ❤️
+
+            <br><br>
+
+            Je t'aime, mon diamant. 💎
+
+        </div>
+
+
+        <button onclick="rejouerMusique()">
+            🎵 Reprendre la musique
+        </button>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* OUVERTURE DE LA SURPRISE */
+
+function ouvrirSurprise() {
+
+    document.getElementById("accueil").style.display = "none";
+
+    document.getElementById("surprise").style.display = "block";
+
+    document.getElementById("musique").play().catch(() => {
+        console.log("Lecture audio en attente.");
+    });
+
+    lancerCarrousel();
+
+    lancerAppellations();
+
+    afficherMessage();
+
+}
+
+
+/* CARROUSEL AUTOMATIQUE */
+
+const photos = document.querySelectorAll(".carousel img");
+
+let photoActuelle = 0;
+
+function lancerCarrousel() {
+
+    setInterval(() => {
+
+        photos[photoActuelle].classList.remove("active");
+
+        photoActuelle = (photoActuelle + 1) % photos.length;
+
+        photos[photoActuelle].classList.add("active");
+
+    }, 5000);
+
+}
+
+
+/* APPELLATIONS */
+
+const appellations = [
+    "Hayati ❤️",
+    "Doudou 🥰",
+    "Mon essentiel 💕",
+    "Ma vie ❤️",
+    "Ma fleur 🌹",
+    "Mon diamant 💎"
+];
+
+let indexAppellation = 0;
+
+function lancerAppellations() {
+
+    setInterval(() => {
+
+        const element = document.getElementById("appellation");
+
+        element.style.opacity = 0;
+
+        setTimeout(() => {
+
+            indexAppellation =
+                (indexAppellation + 1) % appellations.length;
+
+            element.textContent = appellations[indexAppellation];
+
+            element.style.opacity = 1;
+
+        }, 700);
+
+    }, 3500);
+
+}
+
+
+/* APPARITION DES MESSAGES */
+
+function afficherMessage() {
+
+    const phrases = document.querySelectorAll(".phrase");
+
+    phrases.forEach((phrase, index) => {
+
+        setTimeout(() => {
+
+            phrase.classList.add("visible");
+
+        }, index * 2000);
+
+    });
+
+    setTimeout(() => {
+
+        document.getElementById("final").classList.add("visible");
+
+    }, phrases.length * 2000 + 500);
+
+}
+
+
+/* MUSIQUE */
+
+function rejouerMusique() {
+
+    document.getElementById("musique").play();
+
+}
+
+
+/* CŒURS FLOTTANTS */
+
+function creerCoeur() {
+
+    const coeur = document.createElement("div");
+
+    coeur.className = "heart";
+
+    const symboles = ["❤️", "💕", "💗", "💖", "💘"];
+
+    coeur.textContent = symboles[
+        Math.floor(Math.random() * symboles.length)
+    ];
+
+    coeur.style.left = Math.random() * 100 + "vw";
+
+    coeur.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    coeur.style.animationDuration =
+        (5 + Math.random() * 4) + "s";
+
+    document.body.appendChild(coeur);
+
+    setTimeout(() => {
+        coeur.remove();
+    }, 9000);
+
+}
+
+setInterval(creerCoeur, 600);
+
+</script>
+
+</body>
+</html>
